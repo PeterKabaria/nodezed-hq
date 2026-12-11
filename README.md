@@ -53,7 +53,7 @@ Without `SUPABASE_URL` the app runs in demo mode: it shows the product list and 
 
 1. **Database.** Create a Supabase project, run the files in `supabase/migrations/` in order, then `supabase/seed.sql` in the SQL editor, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
 2. **Hosting.** Import the repo into Vercel and add the environment variables from `.env.example`. Set `CRON_SECRET` and `DASHBOARD_PASSWORD` to long random strings.
-3. **Schedules.** `vercel.json` runs the monitor every 5 minutes, the briefing daily at 07:00, the Radar on Mondays at 06:00 and the portfolio review on the 1st, all Nairobi time. [Guess] a 5-minute monitor may need the Pro plan; on Hobby, change it to hourly.
+3. **Schedules.** `vercel.json` runs the monitor every 30 minutes, the briefing daily at 07:00, the Radar on Mondays at 06:00 and the portfolio review on the 1st, all Nairobi time. The Hobby plan adds up to 15 minutes of jitter, so a schedule cannot run more often than that (a 5-minute monitor failed to deploy on 11 Dec).
 4. **Paystack.** In Paystack, set the webhook URL to `https://<your-app>/api/webhooks/paystack`, set `PAYSTACK_SECRET_KEY`, and map plan codes to products in `PAYSTACK_PLAN_MAP`. Alternatively send `metadata.business_id` with each transaction.
 5. **Telegram.** Create a bot with @BotFather, send it a message, and set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
 6. **Email.** Verify a sending domain in Resend and set `RESEND_API_KEY`, `BRIEFING_EMAIL_FROM` and `BRIEFING_EMAIL_TO`.
@@ -64,7 +64,7 @@ Each job is an HTTP route at `/api/jobs/<name>` that requires `Authorization: Be
 
 | Job | When | What |
 | --- | --- | --- |
-| `monitor` | Every 5 minutes | Uptime, AI spend, sends emergencies to Telegram |
+| `monitor` | Every 30 minutes | Uptime, AI spend, sends emergencies to Telegram |
 | `daily-briefing` | 07:00 daily | No-sales check, ranks actions, emails and Telegrams the briefing |
 | `radar` | Monday 06:00 | Finds and scores opportunities, at most one alert |
 | `portfolio-review` | 1st of the month 08:00 | Scorecards and the money allocation proposal |
