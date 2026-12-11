@@ -1,0 +1,8 @@
+{
+  "schedules": {
+    "monitor": { "schedule": "*/5 * * * *", "path": "/api/jobs/monitor", "requestMethod": "GET" },
+    "daily-briefing": { "schedule": "0 7 * * *", "timezone": "Africa/Nairobi", "path": "/api/jobs/daily-briefing", "requestMethod": "GET" },
+    "radar": { "schedule": "0 6 * * 1", "timezone": "Africa/Nairobi", "path": "/api/jobs/radar", "requestMethod": "GET" },
+    "portfolio-review": { "schedule": "0 8 1 * *", "timezone": "Africa/Nairobi", "path": "/api/jobs/portfolio-review", "requestMethod": "GET" }
+  }
+}
