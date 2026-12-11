@@ -1,6 +1,6 @@
 # NodeZED HQ
 
-> **Live track (11 Dec 2026).** Peter chose to run the organisation from this app and pause the old Company HQ in PeterKabaria/NodeZED_Website. The services track (offers, prospects, revenue-first rules) moved here: see `docs/`. Database: Supabase project `NodeZED_HQ` (kgimfumuyqyqlxwdmbkc), schema from `supabase/migrations/` plus `supabase/seed.sql`.
+> **Retired (11 Dec 2026).** Peter wanted the organisation inside nodezedlabs.com Admin, so it now lives there as **Revenue HQ** (PeterKabaria/NodeZED_Website, `src/pages/admin/AdminRevenueHQ.tsx`, `org_*` tables). This repo is reference code only; its Vercel project and NodeZED_HQ Supabase project are being deleted.
 
 The software behind NodeZED's revenue-first AI organisation: a five-role executive team, one shared database (the Organisational Brain), a money ledger, 24/7 monitoring and a dashboard. Everything is built to answer one question every morning:
 
