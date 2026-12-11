@@ -1,5 +1,7 @@
 # NodeZED HQ
 
+> **Not deployed (11 Dec 2026).** Peter chose to fold these ideas into the existing Company HQ in PeterKabaria/NodeZED_Website (TEAM.md, section REVENUE FIRST). Keep this repo as reference code for the scoring, portfolio and allocation logic.
+
 The software behind NodeZED's revenue-first AI organisation: a five-role executive team, one shared database (the Organisational Brain), a money ledger, 24/7 monitoring and a dashboard. Everything is built to answer one question every morning:
 
 > What is the highest-value action we can take today to increase our sustainable net income, and can we execute it without involving the human partner?
