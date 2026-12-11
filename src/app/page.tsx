@@ -5,6 +5,8 @@ import { rankActions } from "@/lib/domain/scoring";
 import { CHARTERS } from "@/lib/agents/charters";
 import { orgSnapshot } from "@/lib/jobs/state";
 import { getStore } from "@/lib/store";
+import { PROSPECT_STATUSES, offerName, whatsappLink } from "@/lib/domain/services";
+import { updateProspectStatus } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,7 @@ export default async function Dashboard() {
   const now = new Date();
   const snap = await orgSnapshot(store, now);
   const briefing = await store.latestBriefing();
+  const prospects = await store.listProspects();
 
   // The same rule-based ranking the daily job uses, recomputed live (no model call).
   const candidates = ruleCandidates({
@@ -47,7 +50,7 @@ export default async function Dashboard() {
 
       {snap.mode === "demo" && (
         <div className="banner small">
-          Demo mode: no database is connected, so nothing here is saved and the ledger is empty. Set SUPABASE_URL and
+          Demo mode: no database is connected, so status changes are lost on restart and the ledger is empty. Set SUPABASE_URL and
           SUPABASE_SERVICE_ROLE_KEY to go live.
         </div>
       )}
@@ -113,6 +116,45 @@ export default async function Dashboard() {
           </table>
         </section>
       </div>
+
+      <section className="panel" style={{ marginTop: 16 }}>
+        <h2>Services: prospects to message ({prospects.filter((p) => p.status === "new" || p.status === "checked").length} not yet sent)</h2>
+        <p className="small muted">
+          Offers: Launch Site KES 20,000 · Pay Site (M-Pesa) KES 45,000 · Booking or WhatsApp automation KES 30,000 · Care Plan KES 3,500 a month.
+          Check each business on Google Maps first. The WhatsApp button opens your own WhatsApp with the message filled in; nothing is sent until you press send.
+          Never message anyone marked stop.
+        </p>
+        <table>
+          <thead><tr><th>Business</th><th>Area</th><th>Offer</th><th>Evidence</th><th>Message</th><th>Status</th></tr></thead>
+          <tbody>
+            {prospects.map((p) => {
+              const wa = whatsappLink(p);
+              return (
+                <tr key={p.id}>
+                  <td><b>{p.business_name}</b></td>
+                  <td className="small">{p.area}</td>
+                  <td className="small">{offerName(p.offer)}</td>
+                  <td className="small muted"><a href={p.source_url} target="_blank" rel="noreferrer">{p.evidence}</a></td>
+                  <td className="small">
+                    {p.status === "stop" ? "Do not contact" : wa
+                      ? <a href={wa} target="_blank" rel="noreferrer">WhatsApp ({p.message_key})</a>
+                      : <>Call {p.phone} (landline)</>}
+                  </td>
+                  <td>
+                    <form key={`${p.id}-${p.status}`} action={updateProspectStatus} style={{ display: "flex", gap: 4 }}>
+                      <input type="hidden" name="id" value={p.id} />
+                      <select name="status" defaultValue={p.status}>
+                        {PROSPECT_STATUSES.map((s) => <option key={s} value={s}>{s.replace("_", " ")}</option>)}
+                      </select>
+                      <button type="submit">Save</button>
+                    </form>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </section>
 
       <section className="panel" style={{ marginTop: 16 }}>
         <h2>Portfolio</h2>

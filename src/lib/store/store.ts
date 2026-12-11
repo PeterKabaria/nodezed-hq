@@ -1,6 +1,7 @@
 import type {
   AgentRun, Alert, Business, LedgerEntry, MonitorCheck, Opportunity, Subscription, Task,
 } from "../domain/types";
+import type { Prospect, ProspectStatus } from "../domain/services";
 
 export interface KnowledgeItem {
   id?: string;
@@ -50,4 +51,6 @@ export interface Store {
   listRuns(sinceIso: string): Promise<AgentRun[]>;
   saveBriefing(b: Briefing): Promise<void>;
   latestBriefing(): Promise<Briefing | null>;
+  listProspects(): Promise<Prospect[]>;
+  setProspectStatus(id: string, status: ProspectStatus, notes?: string): Promise<void>;
 }

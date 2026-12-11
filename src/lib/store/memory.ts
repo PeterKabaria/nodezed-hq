@@ -4,6 +4,7 @@ import type {
 } from "../domain/types";
 import type { Briefing, KnowledgeItem, Store } from "./store";
 import { SEED_BUSINESSES, SEED_TASKS } from "./seed";
+import { SEED_PROSPECTS, type Prospect, type ProspectStatus } from "../domain/services";
 
 /**
  * In-memory store for demo mode and tests. Holds no real data: it starts with the
@@ -22,6 +23,7 @@ export class MemoryStore implements Store {
   lessons: { lesson: string; applies_to: string[] }[] = [];
   runs: AgentRun[] = [];
   briefings: Briefing[] = [];
+  prospects: Prospect[] = structuredClone(SEED_PROSPECTS);
 
   async listBusinesses() { return this.businesses; }
   async listLedger(sinceIso?: string) {
@@ -94,5 +96,14 @@ export class MemoryStore implements Store {
   }
   async latestBriefing() {
     return [...this.briefings].sort((a, b) => b.for_date.localeCompare(a.for_date))[0] ?? null;
+  }
+
+  async listProspects() { return this.prospects; }
+  async setProspectStatus(id: string, status: ProspectStatus, notes?: string) {
+    const p = this.prospects.find((x) => x.id === id);
+    if (!p) return;
+    p.status = status;
+    if (notes !== undefined) p.notes = notes;
+    p.updated_at = new Date().toISOString();
   }
 }

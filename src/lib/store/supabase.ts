@@ -2,6 +2,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type {
   AgentRun, Alert, Business, LedgerEntry, MonitorCheck, Opportunity, Subscription, Task,
 } from "../domain/types";
+import type { Prospect, ProspectStatus } from "../domain/services";
 import type { Briefing, KnowledgeItem, Store } from "./store";
 
 /** Server-only. Uses the service role key, which must never reach the browser. */
@@ -108,5 +109,12 @@ export class SupabaseStore implements Store {
   async latestBriefing() {
     const rows = await this.rows<Briefing[]>(this.db.from("briefings").select("*").order("for_date", { ascending: false }).limit(1));
     return rows[0] ?? null;
+  }
+
+  listProspects() { return this.rows<Prospect[]>(this.db.from("prospects").select("*").order("id")); }
+  async setProspectStatus(id: string, status: ProspectStatus, notes?: string) {
+    const patch: Record<string, unknown> = { status, updated_at: new Date().toISOString() };
+    if (notes !== undefined) patch.notes = notes;
+    await this.rows(this.db.from("prospects").update(patch).eq("id", id));
   }
 }

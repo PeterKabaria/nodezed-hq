@@ -1,6 +1,6 @@
 # NodeZED HQ
 
-> **Not deployed (11 Dec 2026).** Peter chose to fold these ideas into the existing Company HQ in PeterKabaria/NodeZED_Website (TEAM.md, section REVENUE FIRST). Keep this repo as reference code for the scoring, portfolio and allocation logic.
+> **Live track (11 Dec 2026).** Peter chose to run the organisation from this app and pause the old Company HQ in PeterKabaria/NodeZED_Website. The services track (offers, prospects, revenue-first rules) moved here: see `docs/`. Database: Supabase project `NodeZED_HQ` (kgimfumuyqyqlxwdmbkc), schema from `supabase/migrations/` plus `supabase/seed.sql`.
 
 The software behind NodeZED's revenue-first AI organisation: a five-role executive team, one shared database (the Organisational Brain), a money ledger, 24/7 monitoring and a dashboard. Everything is built to answer one question every morning:
 
@@ -21,6 +21,7 @@ The design follows the [blueprint](https://claude.ai/artifact/48KgVjgpdYLU86Z9h6
 | Organisational Brain: knowledge, decisions, experiments, lessons, versioned charters | `supabase/migrations/0001_init.sql` | No |
 | Approval policy: what agents may do alone | `src/lib/domain/policy.ts` | No |
 | Dashboard (password protected) | `src/app/page.tsx` | No |
+| Services: 20 prospects with one-tap WhatsApp drafts and status tracking | `src/lib/domain/services.ts`, `docs/` | No |
 
 Not in v0.1: the Business Factory (phase 4 in the blueprint), embeddings search over the Brain, and agents that write code or publish. Agents can only research, analyse and draft; anything that spends, publishes or contacts people becomes a task for Peter.
 
@@ -50,7 +51,7 @@ Without `SUPABASE_URL` the app runs in demo mode: it shows the product list and 
 
 ## Go live (each step needs Peter's go-ahead)
 
-1. **Database.** Create a Supabase project, run `supabase/migrations/0001_init.sql` then `supabase/seed.sql` in the SQL editor, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+1. **Database.** Create a Supabase project, run the files in `supabase/migrations/` in order, then `supabase/seed.sql` in the SQL editor, and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
 2. **Hosting.** Import the repo into Vercel and add the environment variables from `.env.example`. Set `CRON_SECRET` and `DASHBOARD_PASSWORD` to long random strings.
 3. **Schedules.** `vercel.json` runs the monitor every 5 minutes, the briefing daily at 07:00, the Radar on Mondays at 06:00 and the portfolio review on the 1st, all Nairobi time. [Guess] a 5-minute monitor may need the Pro plan; on Hobby, change it to hourly.
 4. **Paystack.** In Paystack, set the webhook URL to `https://<your-app>/api/webhooks/paystack`, set `PAYSTACK_SECRET_KEY`, and map plan codes to products in `PAYSTACK_PLAN_MAP`. Alternatively send `metadata.business_id` with each transaction.
